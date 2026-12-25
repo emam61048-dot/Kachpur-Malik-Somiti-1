@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">কাঁচপুর মালিক সমিতি-১</string>
+    <string name="default_org_title">কাঁচপুর মালিক সমিতি-১</string>
+    <string name="default_org_subtitle">কাঁচপুর, সোনারগাঁও, নারায়ণগঞ্জ</string>
+    <string name="default_sig_1">ক্যাশিয়ার</string>
+    <string name="default_sig_2">সাধারণ সম্পাদক</string>
+    <string name="default_sig_3">সভাপতি</string>
+    <string name="nav_dashboard">ড্যাশবোর্ড</string>
+    <string name="nav_members">সদস্য</string>
+    <string name="nav_payments">জমা</string>
+    <string name="nav_reports">রিপোর্ট</string>
+    <string name="nav_settings">সেটিংস</string>
+    <string name="login_subtitle">এডমিন প্যানেলে প্রবেশ করতে পাসওয়ার্ড দিন</string>
+    <string name="login_password_placeholder">পাসওয়ার্ড প্রবেশ করুন</string>
+    <string name="login_button">প্রবেশ করুন</string>
+    <string name="login_error_wrong">ভুল পাসওয়ার্ড! আবার চেষ্টা করুন।</string>
+    <string name="login_default_hint">ডিফল্ট পাসওয়ার্ড: admin</string>
+    <string name="cd_toggle_password">পাসওয়ার্ড দেখান বা লুকান</string>
+    <string name="cd_logout">লগআউট</string>
+    <string name="cd_edit_org">সমিতির তথ্য পরিবর্তন</string>
+    <string name="cd_add_member">নতুন সদস্য যোগ করুন</string>
+    <string name="cd_edit_member">সদস্য তথ্য সংশোধন</string>
+    <string name="cd_delete_member">সদস্য মুছে ফেলুন</string>
+    <string name="cd_call_member">কল করুন</string>
+    <string name="cd_share_receipt">রশিদ শেয়ার করুন</string>
+    <string name="cd_clear_search">সার্চ মুছুন</string>
+    <string name="cd_close_dialog">বন্ধ করুন</string>
+    <string name="cd_print_report">A4 প্রিন্ট বা PDF নামান</string>
+    <string name="cd_app_logo">কাঁচপুর মালিক সমিতি লোগো</string>
+</resources>

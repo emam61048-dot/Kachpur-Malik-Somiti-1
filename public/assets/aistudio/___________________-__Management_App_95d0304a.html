@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>কাঁচপুর মালিক সমিতি-১</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Font Bengali -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Hind Siliguri', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        /* Printable area styles for standard A4 */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printable-area, #printable-area * {
+                visibility: visible;
+            }
+            #printable-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                margin: 0;
+                padding: 10mm 15mm;
+                background: white !important;
+                color: black !important;
+                box-shadow: none !important;
+                border: none !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            @page {
+                size: A4 portrait;
+                margin: 10mm;
+            }
+            .page-break-inside-avoid {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800 antialiased">
+
+    <!-- LOGIN LOCK SCREEN OVERLAY -->
+    <div id="login-modal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl p-8 w-full max-w-md text-center border border-slate-100 relative overflow-hidden">
+            <div class="absolute -top-10 -right-10 w-32 h-32 bg-primary-100 rounded-full blur-2xl"></div>
+            
+            <div class="w-20 h-20 bg-primary-50 text-primary-600 rounded-2xl flex items-center justify-center mx-auto mb-4 text-3xl shadow-inner border border-primary-100">
+                <i class="fa-solid fa-user-lock"></i>
+            </div>
+            
+            <h2 id="login-org-name" class="text-2xl font-bold text-slate-900 mb-1">কাঁচপুর মালিক সমিতি-১</h2>
+            <p id="login-org-sub" class="text-slate-500 text-sm mb-6">এডমিন প্যানেলে প্রবেশ করতে পাসওয়ার্ড দিন</p>
+            
+            <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                    <input type="password" id="admin-pass-input" placeholder="পাসওয়ার্ড প্রবেশ করুন" 
+                           class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent text-center text-lg tracking-widest transition shadow-sm" required>
+                </div>
+                <div id="login-error" class="text-red-500 text-sm hidden font-medium bg-red-50 py-2 rounded-lg border border-red-200">
+                    <i class="fa-solid fa-circle-exclamation mr-1"></i> ভুল পাসওয়ার্ড! আবার চেষ্টা করুন।
+                </div>
+                <button type="submit" class="w-full bg-primary-600 hover:bg-primary-700 text-white font-semibold py-3.5 rounded-xl shadow-lg shadow-primary-600/30 transition duration-200 flex items-center justify-center gap-2 text-base">
+                    <i class="fa-solid fa-right-to-bracket"></i> প্রবেশ করুন
+                </button>
+            </form>
+            <p class="text-xs text-slate-400 mt-6">ডিফল্ট পাসওয়ার্ড: <span class="font-mono font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded">admin</span></p>
+        </div>
+    </div>
+
+    <!-- MAIN APP WRAPPER -->
+    <div id="main-app" class="hidden flex-col min-h-screen">
+
+        <!-- HEADER / NAVIGATION BAR -->
+        <header class="bg-primary-900 text-white shadow-xl sticky top-0 z-30 border-b border-primary-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-20">
+                    
+                    <!-- BRANDING (EDITABLE TITLE) -->
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-primary-600/80 p-3 rounded-2xl text-white shadow-inner border border-primary-500/40">
+                            <i class="fa-solid fa-building-user text-2xl"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h1 id="header-org-title" class="font-extrabold text-xl sm:text-2xl tracking-tight leading-none text-white">কাঁচপুর মালিক সমিতি-১</h1>
+                                <button onclick="openSettingsModal()" class="text-xs bg-primary-800 hover:bg-primary-700 text-primary-200 px-2 py-0.5 rounded border border-primary-700 transition" title="সমিতির তথ্য পরিবর্তন করুন">
+                                    <i class="fa-solid fa-pen text-[10px]"></i>
+                                </button>
+                            </div>
+                            <p id="header-org-sub" class="text-xs text-primary-200 mt-1 font-medium">ব্যবস্থাপনা ও জমা রশিদ পোর্টাল</p>
+                        </div>
+                    </div>
+
+                    <!-- USER & LOGOUT -->
+                    <div class="flex items-center gap-3">
+                        <span class="text-xs sm:text-sm bg-primary-950/60 text-primary-200 px-3.5 py-1.5 rounded-full border border-primary-700/60 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <span class="font-medium">এডমিন প্যানেল</span>
+                        </span>
+                        <button onclick="handleLogout()" class="bg-primary-800 hover:bg-red-600 text-white px-3.5 py-2 rounded-xl text-sm font-medium transition duration-200 flex items-center gap-2 shadow border border-primary-700/50">
+                            <i class="fa-solid fa-power-off"></i> <span class="hidden sm:inline">লগআউট</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- NAVIGATION TABS -->
+                <nav class="flex space-x-2 border-t border-primary-800/80 overflow-x-auto py-2 scrollbar-none">
+                    <button onclick="switchTab('dashboard')" id="tab-btn-dashboard" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 whitespace-nowrap bg-white/10 text-white shadow">
+                        <i class="fa-solid fa-chart-pie"></i> ড্যাশবোর্ড
+                    </button>
+                    <button onclick="switchTab('members')" id="tab-btn-members" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium transition flex items-center gap-2 whitespace-nowrap text-primary-100 hover:bg-primary-800/60">
+                        <i class="fa-solid fa-users"></i> সদস্য তালিকা ও ব্যবস্থাপনা
+                    </button>
+                    <button onclick="switchTab('payments')" id="tab-btn-payments" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium transition flex items-center gap-2 whitespace-nowrap text-primary-100 hover:bg-primary-800/60">
+                        <i class="fa-solid fa-money-bill-transfer"></i> মাস ভিত্তিক জমা এন্ট্রি
+                    </button>
+                    <button onclick="switchTab('reports')" id="tab-btn-reports" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium transition flex items-center gap-2 whitespace-nowrap text-primary-100 hover:bg-primary-800/60">
+                        <i class="fa-solid fa-file-invoice-dollar"></i> A4 প্রিন্ট রশিদ ও রিপোর্ট
+                    </button>
+                    <button onclick="switchTab('settings')" id="tab-btn-settings" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium transition flex items-center gap-2 whitespace-nowrap text-primary-100 hover:bg-primary-800/60">
+                        <i class="fa-solid fa-[#sliders]"></i> সেটিংস ও ব্যাকআপ
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- MAIN CONTAINER -->
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full">
+
+            <!-- MONTH/YEAR SELECTOR STRIP -->
+            <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200/80 mb-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3 text-slate-800 font-bold text-base">
+                    <div class="w-10 h-10 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+                    <div>
+                        <h3>সময়কাল নির্বাচন করুন</h3>
+                        <p class="text-xs text-slate-400 font-normal">নির্বাচিত মাসের রিপোর্ট ও তথ্য দেখতে নিচে মাস ও বছর পরিবর্তন করুন</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 w-full sm:w-auto">
+                    <select id="global-month" onchange="onMonthYearChange()" class="bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-primary-500 focus:bg-white flex-1 sm:w-44 text-sm transition">
+                        <option value="জানুয়ারী">জানুয়ারী</option>
+                        <option value="ফেব্রুয়ারী">ফেব্রুয়ারী</option>
+                        <option value="মার্চ">মার্চ</option>
+                        <option value="এপ্রিল">এপ্রিল</option>
+                        <option value="মে">মে</option>
+                        <option value="জুন">জুন</option>
+                        <option value="জুলাই">জুলাই</option>
+                        <option value="আগস্ট">আগস্ট</option>
+                        <option value="সেপ্টেম্বর">সেপ্টেম্বর</option>
+                        <option value="অক্টোবর">অক্টোবর</option>
+                        <option value="নভেম্বর">নভেম্বর</option>
+                        <option value="ডিসেম্বর">ডিসেম্বর</option>
+                    </select>
+                    <select id="global-year" onchange="onMonthYearChange()" class="bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-primary-500 focus:bg-white flex-1 sm:w-36 text-sm transition">
+                        <option value="২০২৪">২০২৪</option>
+                        <option value="২০২৫">২০২৫</option>
+                        <option value="২০২৬" selected>২০২৬</option>
+                        <option value="২০২৭">২০২৭</option>
+                        <option value="২০২৮">২০২৮</option>
+                        <option value="২০২৯">২০২৯</option>
+                        <option value="২০৩০">২০৩০</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- TAB 1: DASHBOARD -->
+            <section id="tab-dashboard" class="tab-content space-y-6">
+                <!-- Stat Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80 flex items-center justify-between relative overflow-hidden">
+                        <div class="z-10">
+                            <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">মোট নিবন্ধিত সদস্য</p>
+                            <h3 id="stat-total-members" class="text-3xl font-extrabold text-slate-800 mt-2">০</h3>
+                        </div>
+                        <div class="w-14 h-14 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center text-2xl shadow-inner">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80 flex items-center justify-between relative overflow-hidden">
+                        <div class="z-10">
+                            <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">চলতি মাসের মোট আদায়</p>
+                            <h3 id="stat-total-collected" class="text-3xl font-extrabold text-emerald-600 mt-2">৳ ০</h3>
+                        </div>
+                        <div class="w-14 h-14 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center text-2xl shadow-inner">
+                            <i class="fa-solid fa-[#vault]"></i>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80 flex items-center justify-between relative overflow-hidden">
+                        <div class="z-10">
+                            <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">পরিশোধিত সদস্য</p>
+                            <h3 id="stat-paid-count" class="text-3xl font-extrabold text-primary-600 mt-2">০ জন</h3>
+                        </div>
+                        <div class="w-14 h-14 bg-primary-50 text-primary-600 rounded-2xl flex items-center justify-center text-2xl shadow-inner">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80 flex items-center justify-between relative overflow-hidden">
+                        <div class="z-10">
+                            <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">বকেয়া সদস্য</p>
+                            <h3 id="stat-unpaid-count" class="text-3xl font-extrabold text-rose-600 mt-2">০ জন</h3>
+                        </div>
+                        <div class="w-14 h-14 bg-rose-50 text-rose-600 rounded-2xl flex items-center justify-center text-2xl shadow-inner">
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Collections Preview -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                    <div class="p-5 sm:p-6 border-b border-slate-100 flex items-center justify-between">
+                        <h3 class="font-bold text-slate-800 text-lg flex items-center gap-2">
+                            <i class="fa-solid fa-receipt text-primary-600"></i> জমার সংক্ষিপ্ত সারসংক্ষেপ (<span id="dash-selected-date"></span>)
+                        </h3>
+                        <button onclick="switchTab('payments')" class="text-xs text-primary-600 hover:text-primary-700 font-bold flex items-center gap-1.5 bg-primary-50 px-3 py-1.5 rounded-lg border border-primary-100">
+                            সকল চাঁদা পরিচালনা করুন <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 text-slate-500 text-xs font-bold uppercase border-b border-slate-200">
+                                    <th class="p-4">আইডি/ক্রমিক</th>
+                                    <th class="p-4">সদস্যের নাম</th>
+                                    <th class="p-4">ফ্ল্যাট/দোকান</th>
+                                    <th class="p-4">মোবাইল</th>
+                                    <th class="p-4">জমার পরিমাণ</th>
+                                    <th class="p-4">স্ট্যাটাস</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dashboard-recent-table" class="divide-y divide-slate-100 text-sm">
+                                <!-- Dynamic JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: MEMBERS MANAGEMENT -->
+            <section id="tab-members" class="tab-content hidden space-y-6">
+                <!-- Actions Bar -->
+                <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="relative w-full sm:w-80">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <input type="text" id="member-search" oninput="renderMembersTable()" placeholder="নাম, আইডি বা মোবাইল দিয়ে খুঁজুন..." 
+                               class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500">
+                    </div>
+                    <button onclick="openMemberModal()" class="w-full sm:w-auto bg-primary-600 hover:bg-primary-700 text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow-lg shadow-primary-600/20 transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-user-plus"></i> নতুন সদস্য যোগ করুন
+                    </button>
+                </div>
+
+                <!-- Members List Table -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 text-slate-500 text-xs font-bold uppercase border-b border-slate-200">
+                                    <th class="p-4">আইডি/ক্রমিক</th>
+                                    <th class="p-4">সদস্যের নাম</th>
+                                    <th class="p-4">মোবাইল নম্বর</th>
+                                    <th class="p-4">ফ্ল্যাট/দোকান নং</th>
+                                    <th class="p-4">পদবী / স্থান</th>
+                                    <th class="p-4 text-center">অ্যাকশন</th>
+                                </tr>
+                            </thead>
+                            <tbody id="members-table-body" class="divide-y divide-slate-100 text-sm">
+                                <!-- Dynamic JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: MONTHLY PAYMENTS MANAGEMENT -->
+            <section id="tab-payments" class="tab-content hidden space-y-6">
+                <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-800">
+                            মাসিক জমার এন্ট্রি: <span id="payment-period-display" class="text-primary-600 font-extrabold">মার্চ, ২০২৬</span>
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-0.5">নিচে সদস্য চাঁদার পরিমাণ, রশিদ নম্বর ও পেমেন্ট স্ট্যাটাস লিখে আপডেট সেভ দিন</p>
+                    </div>
+                    <button onclick="saveAllPayments()" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-floppy-disk"></i> সব পরিবর্তন একসাথে সংরক্ষণ করুন
+                    </button>
+                </div>
+
+                <!-- Payments Table -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 text-slate-500 text-xs font-bold uppercase border-b border-slate-200">
+                                    <th class="p-4">আইডি</th>
+                                    <th class="p-4">সদস্যের নাম</th>
+                                    <th class="p-4">মোবাইল নম্বর</th>
+                                    <th class="p-4">টাকার পরিমাণ (৳)</th>
+                                    <th class="p-4">রশিদ নং / বিবরণ</th>
+                                    <th class="p-4">পেমেন্ট স্ট্যাটাস</th>
+                                    <th class="p-4 text-center">একশন</th>
+                                </tr>
+                            </thead>
+                            <tbody id="payments-table-body" class="divide-y divide-slate-100 text-sm">
+                                <!-- Dynamic JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: A4 PRINTABLE REPORT & RECEIPTS -->
+            <section id="tab-reports" class="tab-content hidden space-y-6">
+                <!-- Action Tools -->
+                <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200/80 flex flex-wrap items-center justify-between gap-4 no-print">
+                    <div>
+                        <h3 class="font-bold text-slate-800 text-base">A4 সাইজ মেম্বারশিপ ও জমা প্রিন্ট প্রিভিউ</h3>
+                        <p class="text-xs text-slate-500">ব্রাউজারের মাধ্যমে সরাসরি প্রিন্ট অথবা PDF হিসেবে সেভ করুন</p>
+                    </div>
+                    <button onclick="window.print()" class="bg-primary-600 hover:bg-primary-700 text-white px-6 py-3 rounded-xl font-bold text-sm shadow-lg shadow-primary-600/30 transition flex items-center gap-2">
+                        <i class="fa-solid fa-print"></i> A4 প্রিন্ট / PDF নামান
+                    </button>
+                </div>
+
+                <!-- A4 PRINTABLE AREA -->
+                <div class="flex justify-center">
+                    <div id="printable-area" class="bg-white w-full max-w-4xl p-8 sm:p-12 shadow-xl border border-slate-200 rounded-2xl">
+                        
+                        <!-- Header -->
+                        <div class="text-center border-b-2 border-slate-900 pb-4 mb-6">
+                            <h1 id="print-org-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-wide">কাঁচপুর মালিক সমিতি-১</h1>
+                            <p id="print-org-sub" class="text-xs sm:text-sm text-slate-600 font-medium mt-1">কাঁচপুর, সোনারগাঁও, নারায়ণগঞ্জ</p>
+                            <div class="inline-block bg-slate-100 text-slate-900 font-bold px-5 py-1.5 rounded-full text-xs sm:text-sm mt-3 border border-slate-300">
+                                মাস ও বছরের সদস্য চাঁদা জমা রশিদ তালিকা: <span id="report-period-title" class="text-primary-700">মার্চ, ২০২৬</span>
+                            </div>
+                        </div>
+
+                        <!-- Report Meta Summary -->
+                        <div class="flex justify-between items-center text-xs text-slate-700 mb-4 font-medium">
+                            <div><strong>রিপোর্ট তারিখ:</strong> <span id="report-generated-date"></span></div>
+                            <div><strong>মোট আদায়কৃত চাঁদা:</strong> <span id="report-total-amount" class="font-extrabold text-slate-900 text-sm">৳ ০</span></div>
+                        </div>
+
+                        <!-- Main Table -->
+                        <table class="w-full text-left border-collapse border border-slate-400 text-xs sm:text-sm mb-16">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-900 font-bold border-b border-slate-400">
+                                    <th class="p-2 border-r border-slate-400 text-center w-10">ক্র.</th>
+                                    <th class="p-2 border-r border-slate-400">সদস্যের নাম</th>
+                                    <th class="p-2 border-r border-slate-400">মোবাইল</th>
+                                    <th class="p-2 border-r border-slate-400">দোকান/ফ্ল্যাট</th>
+                                    <th class="p-2 border-r border-slate-400 text-right">জমা (৳)</th>
+                                    <th class="p-2 border-r border-slate-400">রশিদ নম্বর</th>
+                                    <th class="p-2 border-r border-slate-400 text-center">অবস্থা</th>
+                                    <th class="p-2 text-center">স্বাক্ষর</th>
+                                </tr>
+                            </thead>
+                            <tbody id="report-table-body">
+                                <!-- Dynamic JS -->
+                            </tbody>
+                        </table>
+
+                        <!-- Official Signatures -->
+                        <div class="grid grid-cols-3 gap-4 text-center text-xs font-bold text-slate-800 page-break-inside-avoid">
+                            <div>
+                                <div class="border-t border-slate-800 pt-2 w-4/5 mx-auto" id="sig-label-1">ক্যাশিয়ার</div>
+                            </div>
+                            <div>
+                                <div class="border-t border-slate-800 pt-2 w-4/5 mx-auto" id="sig-label-2">সাধারণ সম্পাদক</div>
+                            </div>
+                            <div>
+                                <div class="border-t border-slate-800 pt-2 w-4/5 mx-auto" id="sig-label-3">সভাপতি</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: SETTINGS & BACKUP -->
+            <section id="tab-settings" class="tab-content hidden space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <!-- Organization & App Identity Edit -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80 space-y-4">
+                        <h3 class="text-base font-bold text-slate-800 flex items-center gap-2 border-b border-slate-100 pb-3">
+                            <i class="fa-solid fa-pen-to-square text-primary-600"></i> সমিতির শিরোনাম ও তথ্য এডিট
+                        </h3>
+                        <form onsubmit="saveOrgSettings(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">সমিতির নাম (Title)</label>
+                                <input type="text" id="settings-org-title" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">ঠিকানা / সাব-টাইটেল (Subtitle)</label>
+                                <input type="text" id="settings-org-sub" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500">
+                            </div>
+                            <div class="grid grid-cols-3 gap-2">
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-600 mb-1">স্বাক্ষর ১</label>
+                                    <input type="text" id="settings-sig-1" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-600 mb-1">স্বাক্ষর ২</label>
+                                    <input type="text" id="settings-sig-2" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-600 mb-1">স্বাক্ষর ৩</label>
+                                    <input type="text" id="settings-sig-3" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs">
+                                </div>
+                            </div>
+                            <button type="submit" class="w-full bg-primary-600 hover:bg-primary-700 text-white font-semibold py-2.5 rounded-xl text-sm transition shadow">
+                                সমিতির তথ্য সেভ করুন
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Password Change -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80 space-y-4">
+                        <h3 class="text-base font-bold text-slate-800 flex items-center gap-2 border-b border-slate-100 pb-3">
+                            <i class="fa-solid fa-key text-primary-600"></i> এডমিন পাসওয়ার্ড পরিবর্তন
+                        </h3>
+                        <form onsubmit="changePassword(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">বর্তমান পাসওয়ার্ড</label>
+                                <input type="password" id="curr-pass" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">নতুন পাসওয়ার্ড</label>
+                                <input type="password" id="new-pass" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500" required>
+                            </div>
+                            <button type="submit" class="w-full bg-slate-800 hover:bg-slate-900 text-white font-semibold py-2.5 rounded-xl text-sm transition shadow">
+                                পাসওয়ার্ড পরিবর্তন করুন
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Data Backup & Restore -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80 space-y-4 md:col-span-2">
+                        <h3 class="text-base font-bold text-slate-800 flex items-center gap-2 border-b border-slate-100 pb-3">
+                            <i class="fa-solid fa-database text-primary-600"></i> ডাটা ব্যাকআপ ও রিস্টোর
+                        </h3>
+                        <p class="text-xs text-slate-500">কম্পিউটার পরিবর্তন বা ডাটা নিরাপদে সংরক্ষণের জন্য ডাটা এক্সপোর্ট করে ফাইল নামিয়ে রাখতে পারেন।</p>
+                        <div class="flex flex-wrap gap-4">
+                            <button onclick="exportBackupData()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 shadow">
+                                <i class="fa-solid fa-download"></i> ডাটা ব্যাকআপ নামান (Export JSON)
+                            </button>
+                            
+                            <label class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 shadow cursor-pointer">
+                                <i class="fa-solid fa-upload"></i> ডাটা রিস্টোর করুন (Import JSON)
+                                <input type="file" id="import-file" accept=".json" onchange="importBackupData(event)" class="hidden">
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- MEMBER ADD/EDIT MODAL -->
+    <div id="member-modal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl p-6 sm:p-8 w-full max-w-lg border border-slate-100">
+            <div class="flex justify-between items-center mb-5 border-b border-slate-100 pb-3">
+                <h3 id="modal-title" class="font-extrabold text-lg text-slate-800">নতুন সদস্য যোগ করুন</h3>
+                <button onclick="closeMemberModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="saveMember(event)" class="space-y-4">
+                <input type="hidden" id="member-edit-id">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">আইডি / ক্রমিক নং *</label>
+                        <input type="text" id="member-id-input" placeholder="যেমন: 101" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 font-mono font-bold" required>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">দোকান / ফ্ল্যাট নং</label>
+                        <input type="text" id="member-unit-input" placeholder="যেমন: দোকান-০৫" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">সদস্যের পুরো নাম *</label>
+                    <input type="text" id="member-name-input" placeholder="যেমন: মোঃ রফিকুল ইসলাম" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500" required>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">মোবাইল নম্বর *</label>
+                        <input type="tel" id="member-phone-input" placeholder="যেমন: 01700000000" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500" required>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">পদবী / স্থান</label>
+                        <input type="text" id="member-role-input" placeholder="যেমন: সাধারণ সদস্য" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500">
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-3 pt-4 border-t border-slate-100">
+                    <button type="button" onclick="closeMemberModal()" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-600">বাতিল</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-primary-600 hover:bg-primary-700 text-white shadow-lg shadow-primary-600/20">সংরক্ষণ করুন</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-6 right-6 bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl hidden z-50 flex items-center gap-3 border border-slate-800">
+        <i class="fa-solid fa-circle-check text-emerald-400 text-xl"></i>
+        <span id="toast-message" class="text-sm font-medium">সফলভাবে সম্পন্ন হয়েছে!</span>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Sample Initial Mock Data
+        const initialMembers = [
+            { id: "101", name: "আব্দুল করিম", phone: "01711223344", unit: "দোকান-০১", role: "সভাপতি" },
+            { id: "102", name: "মোঃ রহিম উল্লাহ", phone: "01811998877", unit: "দোকান-০২", role: "সাধারণ সম্পাদক" },
+            { id: "103", name: "আলহাজ্ব জসীম উদ্দিন", phone: "01911445566", unit: "দোকান-০৩", role: "ক্যাশিয়ার" },
+            { id: "104", name: "কামাল হোসেন", phone: "01511223344", unit: "দোকান-০৪", role: "সদস্য" },
+            { id: "105", name: "শাহ আলম", phone: "01611887766", unit: "দোকান-০৫", role: "সদস্য" }
+        ];
+
+        const defaultOrgConfig = {
+            title: "কাঁচপুর মালিক সমিতি-১",
+            subtitle: "কাঁচপুর, সোনারগাঁও, নারায়ণগঞ্জ",
+            sig1: "ক্যাশিয়ার",
+            sig2: "সাধারণ সম্পাদক",
+            sig3: "সভাপতি"
+        };
+
+        // Application State
+        let members = JSON.parse(localStorage.getItem('kms_members')) || initialMembers;
+        let payments = JSON.parse(localStorage.getItem('kms_payments')) || {};
+        let adminPassword = localStorage.getItem('kms_admin_pass') || 'admin';
+        let orgConfig = JSON.parse(localStorage.getItem('kms_org_config')) || defaultOrgConfig;
+
+        window.onload = function() {
+            // Check session state
+            if (sessionStorage.getItem('kms_logged_in') === 'true') {
+                document.getElementById('login-modal').classList.add('hidden');
+                document.getElementById('main-app').classList.remove('hidden');
+                document.getElementById('main-app').classList.add('flex');
+            }
+            
+            // Set Date
+            const today = new Date();
+            document.getElementById('report-generated-date').innerText = today.toLocaleDateString('bn-BD');
+
+            applyOrgConfig();
+            refreshApp();
+        };
+
+        // --- AUTH & CONFIG LOGIC ---
+        function handleLogin(e) {
+            e.preventDefault();
+            const passInput = document.getElementById('admin-pass-input').value;
+            if (passInput === adminPassword) {
+                sessionStorage.setItem('kms_logged_in', 'true');
+                document.getElementById('login-modal').classList.add('hidden');
+                document.getElementById('main-app').classList.remove('hidden');
+                document.getElementById('main-app').classList.add('flex');
+                document.getElementById('login-error').classList.add('hidden');
+                showToast("সফলভাবে প্রবেশ করেছেন");
+                refreshApp();
+            } else {
+                document.getElementById('login-error').classList.remove('hidden');
+            }
+        }
+
+        function handleLogout() {
+            sessionStorage.removeItem('kms_logged_in');
+            document.getElementById('main-app').classList.add('hidden');
+            document.getElementById('main-app').classList.remove('flex');
+            document.getElementById('login-modal').classList.remove('hidden');
+            document.getElementById('admin-pass-input').value = '';
+        }
+
+        function changePassword(e) {
+            e.preventDefault();
+            const curr = document.getElementById('curr-pass').value;
+            const newP = document.getElementById('new-pass').value;
+
+            if (curr !== adminPassword) {
+                alert("বর্তমান পাসওয়ার্ড সঠিক নয়!");
+                return;
+            }
+            adminPassword = newP;
+            localStorage.setItem('kms_admin_pass', newP);
+            showToast("পাসওয়ার্ড আপডেট করা হয়েছে");
+            e.target.reset();
+        }
+
+        function applyOrgConfig() {
+            document.getElementById('header-org-title').innerText = orgConfig.title;
+            document.getElementById('header-org-sub').innerText = orgConfig.subtitle;
+            document.getElementById('login-org-name').innerText = orgConfig.title;
+            document.getElementById('login-org-sub').innerText = orgConfig.subtitle;
+            document.getElementById('print-org-title').innerText = orgConfig.title;
+            document.getElementById('print-org-sub').innerText = orgConfig.subtitle;
+            
+            document.getElementById('sig-label-1').innerText = orgConfig.sig1;
+            document.getElementById('sig-label-2').innerText = orgConfig.sig2;
+            document.getElementById('sig-label-3').innerText = orgConfig.sig3;
+
+            // Settings fields
+            document.getElementById('settings-org-title').value = orgConfig.title;
+            document.getElementById('settings-org-sub').value = orgConfig.subtitle;
+            document.getElementById('settings-sig-1').value = orgConfig.sig1;
+            document.getElementById('settings-sig-2').value = orgConfig.sig2;
+            document.getElementById('settings-sig-3').value = orgConfig.sig3;
+        }
+
+        function saveOrgSettings(e) {
+            e.preventDefault();
+            orgConfig.title = document.getElementById('settings-org-title').value;
+            orgConfig.subtitle = document.getElementById('settings-org-sub').value;
+            orgConfig.sig1 = document.getElementById('settings-sig-1').value;
+            orgConfig.sig2 = document.getElementById('settings-sig-2').value;
+            orgConfig.sig3 = document.getElementById('settings-sig-3').value;
+
+            localStorage.setItem('kms_org_config', JSON.stringify(orgConfig));
+            applyOrgConfig();
+            showToast("সমিতির তথ্য সেভ করা হয়েছে");
+        }
+
+        function openSettingsModal() {
+            switchTab('settings');
+        }
+
+        // --- NAVIGATION TABS LOGIC ---
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-white/10', 'text-white', 'shadow');
+                btn.classList.add('text-primary-100');
+            });
+
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-btn-${tabId}`);
+            activeBtn.classList.add('bg-white/10', 'text-white', 'shadow');
+            activeBtn.classList.remove('text-primary-100');
+
+            refreshApp();
+        }
+
+        function getSelectedPeriodKey() {
+            const m = document.getElementById('global-month').value;
+            const y = document.getElementById('global-year').value;
+            return `${m}-${y}`;
+        }
+
+        function onMonthYearChange() {
+            refreshApp();
+        }
+
+        function saveToStorage() {
+            localStorage.setItem('kms_members', JSON.stringify(members));
+            localStorage.setItem('kms_payments', JSON.stringify(payments));
+        }
+
+        function refreshApp() {
+            renderDashboard();
+            renderMembersTable();
+            renderPaymentsTable();
+            renderReportTable();
+        }
+
+        // 1. DASHBOARD
+        function renderDashboard() {
+            const key = getSelectedPeriodKey();
+            const periodPayments = payments[key] || {};
+
+            let totalCollected = 0;
+            let paidCount = 0;
+            let unpaidCount = 0;
+
+            members.forEach(m => {
+                const rec = periodPayments[m.id];
+                if (rec && rec.status === 'Paid') {
+                    totalCollected += parseFloat(rec.amount || 0);
+                    paidCount++;
+                } else {
+                    unpaidCount++;
+                }
+            });
+
+            document.getElementById('stat-total-members').innerText = members.length.toLocaleString('bn-BD');
+            document.getElementById('stat-total-collected').innerText = `৳ ${totalCollected.toLocaleString('bn-BD')}`;
+            document.getElementById('stat-paid-count').innerText = `${paidCount.toLocaleString('bn-BD')} জন`;
+            document.getElementById('stat-unpaid-count').innerText = `${unpaidCount.toLocaleString('bn-BD')} জন`;
+            
+            document.getElementById('dash-selected-date').innerText = key.replace('-', ', ');
+
+            const tbody = document.getElementById('dashboard-recent-table');
+            tbody.innerHTML = '';
+            if (members.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-slate-400">কোন সদস্য পাওয়া যায়নি</td></tr>`;
+                return;
+            }
+
+            members.slice(0, 6).forEach(m => {
+                const rec = periodPayments[m.id] || { amount: 0, status: 'Unpaid' };
+                const isPaid = rec.status === 'Paid';
+                
+                tbody.innerHTML += `
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="p-4 font-mono font-bold text-slate-600">${m.id}</td>
+                        <td class="p-4 font-bold text-slate-800">${m.name}</td>
+                        <td class="p-4 text-slate-600">${m.unit || '-'}</td>
+                        <td class="p-4 text-slate-600">${m.phone}</td>
+                        <td class="p-4 font-bold text-slate-700">৳ ${parseFloat(rec.amount || 0).toLocaleString('bn-BD')}</td>
+                        <td class="p-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold ${isPaid ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
+                                ${isPaid ? 'পরিশোধিত' : 'বকেয়া'}
+                            </span>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        // 2. MEMBER CRUD LOGIC
+        function renderMembersTable() {
+            const query = document.getElementById('member-search').value.toLowerCase();
+            const tbody = document.getElementById('members-table-body');
+            tbody.innerHTML = '';
+
+            const filtered = members.filter(m => 
+                m.name.toLowerCase().includes(query) || m.phone.includes(query) || m.id.includes(query) || (m.unit && m.unit.toLowerCase().includes(query))
+            );
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-slate-400">কোন তথ্য পাওয়া যায়নি</td></tr>`;
+                return;
+            }
+
+            filtered.forEach(m => {
+                tbody.innerHTML += `
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="p-4 font-mono font-bold text-slate-600">${m.id}</td>
+                        <td class="p-4 font-bold text-slate-800">${m.name}</td>
+                        <td class="p-4 text-slate-600 font-mono">${m.phone}</td>
+                        <td class="p-4 text-slate-700 font-semibold">${m.unit || '-'}</td>
+                        <td class="p-4 text-slate-600">${m.role || '-'}</td>
+                        <td class="p-4 text-center space-x-2">
+                            <button onclick="editMember('${m.id}')" class="text-blue-600 hover:text-blue-800 p-1.5 rounded-lg hover:bg-blue-50 transition"><i class="fa-solid fa-pen-to-square"></i></button>
+                            <button onclick="deleteMember('${m.id}')" class="text-rose-600 hover:text-rose-800 p-1.5 rounded-lg hover:bg-rose-50 transition"><i class="fa-solid fa-trash-can"></i></button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function openMemberModal(editId = null) {
+            document.getElementById('member-modal').classList.remove('hidden');
+            if (editId) {
+                const m = members.find(item => item.id === editId);
+                document.getElementById('modal-title').innerText = "সদস্য তথ্য সংশোধন";
+                document.getElementById('member-edit-id').value = m.id;
+                document.getElementById('member-id-input').value = m.id;
+                document.getElementById('member-id-input').readOnly = true;
+                document.getElementById('member-name-input').value = m.name;
+                document.getElementById('member-phone-input').value = m.phone;
+                document.getElementById('member-unit-input').value = m.unit || '';
+                document.getElementById('member-role-input').value = m.role || '';
+            } else {
+                document.getElementById('modal-title').innerText = "নতুন সদস্য যোগ করুন";
+                document.getElementById('member-edit-id').value = '';
+                document.getElementById('member-id-input').value = '';
+                document.getElementById('member-id-input').readOnly = false;
+                document.getElementById('member-name-input').value = '';
+                document.getElementById('member-phone-input').value = '';
+                document.getElementById('member-unit-input').value = '';
+                document.getElementById('member-role-input').value = '';
+            }
+        }
+
+        function closeMemberModal() {
+            document.getElementById('member-modal').classList.add('hidden');
+        }
+
+        function saveMember(e) {
+            e.preventDefault();
+            const editId = document.getElementById('member-edit-id').value;
+            const newId = document.getElementById('member-id-input').value.trim();
+            const name = document.getElementById('member-name-input').value.trim();
+            const phone = document.getElementById('member-phone-input').value.trim();
+            const unit = document.getElementById('member-unit-input').value.trim();
+            const role = document.getElementById('member-role-input').value.trim();
+
+            if (editId) {
+                const index = members.findIndex(m => m.id === editId);
+                if (index !== -1) {
+                    members[index] = { id: newId, name, phone, unit, role };
+                }
+            } else {
+                if (members.some(m => m.id === newId)) {
+                    alert('এই আইডি নম্বরটি ইতিমধ্যেই ব্যবহ্রত হচ্ছে!');
+                    return;
+                }
+                members.push({ id: newId, name, phone, unit, role });
+            }
+
+            saveToStorage();
+            closeMemberModal();
+            refreshApp();
+            showToast("সদস্যের তথ্য সফলভাবে সেভ করা হয়েছে");
+        }
+
+        function editMember(id) {
+            openMemberModal(id);
+        }
+
+        function deleteMember(id) {
+            if (confirm("আপনি কি নিশ্চিতভাবে এই সদস্যকে মুছে ফেলতে চান?")) {
+                members = members.filter(m => m.id !== id);
+                saveToStorage();
+                refreshApp();
+                showToast("সদস্যকে মুছে ফেলা হয়েছে");
+            }
+        }
+
+        // 3. MONTHLY PAYMENTS LOGIC
+        function renderPaymentsTable() {
+            const key = getSelectedPeriodKey();
+            document.getElementById('payment-period-display').innerText = key.replace('-', ', ');
+            const periodPayments = payments[key] || {};
+
+            const tbody = document.getElementById('payments-table-body');
+            tbody.innerHTML = '';
+
+            if (members.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-400">কোন সদস্য যোগ করা হয়নি</td></tr>`;
+                return;
+            }
+
+            members.forEach(m => {
+                const rec = periodPayments[m.id] || { amount: '', receipt: '', status: 'Unpaid' };
+                const isPaid = rec.status === 'Paid';
+
+                tbody.innerHTML += `
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="p-4 font-mono font-bold text-slate-600">${m.id}</td>
+                        <td class="p-4 font-bold text-slate-800">${m.name}</td>
+                        <td class="p-4 text-slate-600 font-mono">${m.phone}</td>
+                        <td class="p-4">
+                            <input type="number" id="pay-amount-${m.id}" value="${rec.amount}" placeholder="টাকা" 
+                                   class="w-28 px-3 py-1.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 font-bold">
+                        </td>
+                        <td class="p-4">
+                            <input type="text" id="pay-receipt-${m.id}" value="${rec.receipt || ''}" placeholder="রশিদ নং" 
+                                   class="w-28 px-3 py-1.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500">
+                        </td>
+                        <td class="p-4">
+                            <select id="pay-status-${m.id}" class="px-3 py-1.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-primary-500">
+                                <option value="Unpaid" ${!isPaid ? 'selected' : ''}>বকেয়া</option>
+                                <option value="Paid" ${isPaid ? 'selected' : ''}>জমা হয়েছে</option>
+                            </select>
+                        </td>
+                        <td class="p-4 text-center">
+                            <button onclick="saveSinglePayment('${m.id}')" class="bg-primary-600 hover:bg-primary-700 text-white px-3.5 py-1.5 rounded-lg text-xs font-bold shadow transition flex items-center justify-center gap-1 mx-auto">
+                                <i class="fa-solid fa-floppy-disk"></i> সেভ
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function saveSinglePayment(memberId) {
+            const key = getSelectedPeriodKey();
+            const amount = document.getElementById(`pay-amount-${memberId}`).value;
+            const receipt = document.getElementById(`pay-receipt-${memberId}`).value;
+            const status = document.getElementById(`pay-status-${memberId}`).value;
+
+            if (!payments[key]) {
+                payments[key] = {};
+            }
+
+            payments[key][memberId] = {
+                amount: amount ? parseFloat(amount) : 0,
+                receipt: receipt,
+                status: status
+            };
+
+            saveToStorage();
+            refreshApp();
+            showToast("চাঁদা জমার তথ্য আপডেট করা হয়েছে");
+        }
+
+        function saveAllPayments() {
+            const key = getSelectedPeriodKey();
+            if (!payments[key]) payments[key] = {};
+
+            members.forEach(m => {
+                const amount = document.getElementById(`pay-amount-${m.id}`).value;
+                const receipt = document.getElementById(`pay-receipt-${m.id}`).value;
+                const status = document.getElementById(`pay-status-${m.id}`).value;
+
+                payments[key][m.id] = {
+                    amount: amount ? parseFloat(amount) : 0,
+                    receipt: receipt,
+                    status: status
+                };
+            });
+
+            saveToStorage();
+            refreshApp();
+            showToast("সকল সদস্যের চাঁদার তথ্য একসাথে আপডেট হয়েছে");
+        }
+
+        // 4. REPORT & A4 PRINTABLE LOGIC
+        function renderReportTable() {
+            const key = getSelectedPeriodKey();
+            document.getElementById('report-period-title').innerText = key.replace('-', ', ');
+            const periodPayments = payments[key] || {};
+
+            const tbody = document.getElementById('report-table-body');
+            tbody.innerHTML = '';
+
+            let totalGrand = 0;
+
+            if (members.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="8" class="p-4 text-center text-slate-400">কোন সদস্য তথ্য পাওয়া যায়নি</td></tr>`;
+                document.getElementById('report-total-amount').innerText = '৳ ০';
+                return;
+            }
+
+            members.forEach((m, idx) => {
+                const rec = periodPayments[m.id] || { amount: 0, receipt: '', status: 'Unpaid' };
+                const isPaid = rec.status === 'Paid';
+                const amt = parseFloat(rec.amount || 0);
+                if (isPaid) totalGrand += amt;
+
+                tbody.innerHTML += `
+                    <tr class="${idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/60'} border-b border-slate-300">
+                        <td class="p-2 border-r border-slate-300 text-center font-mono font-bold">${idx + 1}</td>
+                        <td class="p-2 border-r border-slate-300 font-bold text-slate-800">${m.name}</td>
+                        <td class="p-2 border-r border-slate-300 font-mono text-slate-700">${m.phone}</td>
+                        <td class="p-2 border-r border-slate-300 text-slate-700">${m.unit || '-'}</td>
+                        <td class="p-2 border-r border-slate-300 text-right font-extrabold text-slate-900">৳ ${amt.toLocaleString('bn-BD')}</td>
+                        <td class="p-2 border-r border-slate-300 text-slate-700">${rec.receipt || '-'}</td>
+                        <td class="p-2 border-r border-slate-300 text-center font-bold">
+                            <span class="${isPaid ? 'text-emerald-700' : 'text-rose-700'}">
+                                ${isPaid ? 'পরিশোধিত' : 'বকেয়া'}
+                            </span>
+                        </td>
+                        <td class="p-2 text-center text-slate-400">______</td>
+                    </tr>
+                `;
+            });
+
+            document.getElementById('report-total-amount').innerText = `৳ ${totalGrand.toLocaleString('bn-BD')}`;
+        }
+
+        // --- BACKUP & RESTORE ---
+        function exportBackupData() {
+            const dump = {
+                members: members,
+                payments: payments,
+                orgConfig: orgConfig
+            };
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(dump, null, 2));
+            const downloadAnchor = document.createElement('a');
+            downloadAnchor.setAttribute("href", dataStr);
+            downloadAnchor.setAttribute("download", `kms_backup_${new Date().toISOString().slice(0,10)}.json`);
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            downloadAnchor.remove();
+        }
+
+        function importBackupData(event) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (imported.members) members = imported.members;
+                    if (imported.payments) payments = imported.payments;
+                    if (imported.orgConfig) orgConfig = imported.orgConfig;
+
+                    saveToStorage();
+                    localStorage.setItem('kms_org_config', JSON.stringify(orgConfig));
+                    applyOrgConfig();
+                    refreshApp();
+                    showToast("ব্যাকআপ তথ্য সফলভাবে ইম্পোর্ট করা হয়েছে");
+                } catch (err) {
+                    alert("ভুল ব্যাকআপ ফাইল সিলেক্ট করেছেন!");
+                }
+            };
+            reader.readAsText(event.target.files[0]);
+        }
+
+        // --- TOAST NOTIFICATION ---
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').innerText = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

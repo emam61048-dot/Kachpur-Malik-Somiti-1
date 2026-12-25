@@ -1,0 +1,6 @@
+{
+  "name": "কাঁচপুর মালিক সমিতি-১",
+  "description": "সদস্য তালিকা, মাসিক চাঁদা এন্ট্রি, A4 প্রিন্ট রশিদ ও ব্যাকআপ ব্যবস্থাপনা অ্যাপ",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
